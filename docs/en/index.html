@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Patrol: neckerchief slides for scout patrols</title>
+<meta name="description" content="3D printed neckerchief slides with your patrol’s animal.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="scarf" aria-hidden="true"></div>
+  <nav><span class="brand">Layer Patrol</span><a href="../" lang="pt-PT" hreflang="pt-PT">Português</a></nav>
+  <h1>Your patrol on your neckerchief</h1>
+  <p class="intro">3D printed neckerchief slides with your patrol’s animal.</p>
+  <a class="button" href="#order">Order</a>
+  <img class="slide" src="../assets/andorinha.webp" alt="Andorinha (swallow) neckerchief slide, isometric view" draggable="false">
+  <fieldset class="colours"><legend>Try it with your neckerchief colour</legend>
+    <label class="yellow"><input type="radio" name="scarf" value="yellow" checked><span>Yellow</span></label>
+    <label class="green"><input type="radio" name="scarf" value="green"><span>Green</span></label>
+    <label class="blue"><input type="radio" name="scarf" value="blue"><span>Blue</span></label>
+    <label class="red"><input type="radio" name="scarf" value="red"><span>Red</span></label>
+  </fieldset>
+</header>
+<main>
+  <section class="how">
+    <img src="../assets/andorinha-parts.webp" alt="The ring apart from the badge, showing the two holes for the studs" loading="lazy" draggable="false">
+    <div>
+      <h2>Two parts that fit together</h2>
+      <p>The badge has two studs that push into the ring. Pass the ends of your neckerchief through the ring and slide it to the right height.</p>
+      <dl><div><dt>Badge</dt><dd>49 × 45 mm</dd></div><div><dt>Ring opening</dt><dd>25 mm across</dd></div><div><dt>Material</dt><dd>PLA plastic, with the colour printed in, not painted on</dd></div><div><dt>Care</dt><dd>Don’t leave it in a car in the sun: PLA softens in heat</dd></div></dl>
+    </div>
+  </section>
+  <section class="order" id="order">
+    <div>
+      <h2>Place your order</h2>
+      <p>Tell us what you want. We reply by email with the total, postage and how to pay. You only pay once you confirm.</p>
+      <p>We only sell patrols we have already printed and approved. More are on the way.</p>
+    </div>
+    <form data-email="" data-subject="Layer Patrol order" data-none="Choose at least one slide.">
+      <p class="notice">Orders are not open yet. You can try the form, but nothing is sent.</p>
+      <h3>Available patrols</h3>
+      <ul>
+        <li><img src="../assets/andorinha.webp" alt="" loading="lazy" draggable="false">
+          <div><strong>Andorinha (swallow)</strong><span>A black swallow on blue, with a white stripe down the centre.</span><span>Price confirmed by email</span></div>
+          <label>Quantity<input type="number" name="qty-andorinha" data-product="Andorinha (swallow)" min="0" max="99" value="1" inputmode="numeric" required></label></li>
+      </ul>
+      <label>Name<input name="name" data-label="Name" autocomplete="name" required></label>
+      <label>Postcode and town<input name="place" data-label="Postcode and town" required></label>
+      <label>Notes (optional)<textarea name="notes" data-label="Notes (optional)" rows="3"></textarea></label>
+      <button class="button">Prepare email</button>
+      <p class="error" role="alert"></p>
+      <div class="result" tabindex="-1" hidden><p>This is the email that will be prepared once orders open:</p><pre></pre></div>
+    </form>
+  </section>
+</main>
+<footer><span class="brand">Layer Patrol</span><p>This site does not store your details or use cookies.</p></footer>
+</body>
+</html>

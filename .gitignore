@@ -1,0 +1,9 @@
+.DS_Store
+node_modules
+# Design files never go in this public repository
+*.svg
+*.3mf
+*.stl
+*.step
+*.obj
+*.vectorcraft

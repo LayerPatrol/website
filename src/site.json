@@ -1,0 +1,14 @@
+{
+  "orderEmail": null,
+  "url": null,
+  "products": [
+    {
+      "id": "andorinha",
+      "image": "andorinha.webp",
+      "partsImage": "andorinha-parts.webp",
+      "priceEUR": null,
+      "pt": { "name": "Andorinha", "description": "Andorinha preta sobre azul, com uma faixa branca ao centro." },
+      "en": { "name": "Andorinha (swallow)", "description": "A black swallow on blue, with a white stripe down the centre." }
+    }
+  ]
+}

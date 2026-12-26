@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Patrol: anilhas de lenço para patrulhas</title>
+<meta name="description" content="Anilhas de lenço impressas em 3D, com o animal da tua patrulha.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="scarf" aria-hidden="true"></div>
+  <nav><span class="brand">Layer Patrol</span><a href="en/" lang="en" hreflang="en">English</a></nav>
+  <h1>A tua patrulha no lenço</h1>
+  <p class="intro">Anilhas de lenço impressas em 3D, com o animal da tua patrulha.</p>
+  <a class="button" href="#order">Encomendar</a>
+  <img class="slide" src="assets/andorinha.webp" alt="Anilha de lenço Andorinha, vista isométrica" draggable="false">
+  <fieldset class="colours"><legend>Experimenta com a cor do teu lenço</legend>
+    <label class="yellow"><input type="radio" name="scarf" value="yellow" checked><span>Amarelo</span></label>
+    <label class="green"><input type="radio" name="scarf" value="green"><span>Verde</span></label>
+    <label class="blue"><input type="radio" name="scarf" value="blue"><span>Azul</span></label>
+    <label class="red"><input type="radio" name="scarf" value="red"><span>Vermelho</span></label>
+  </fieldset>
+</header>
+<main>
+  <section class="how">
+    <img src="assets/andorinha-parts.webp" alt="O anel separado do emblema, com os dois furos de encaixe à vista" loading="lazy" draggable="false">
+    <div>
+      <h2>Duas peças que encaixam</h2>
+      <p>O emblema tem dois pinos que entram no anel. Passa as pontas do lenço pelo anel e ajusta a altura.</p>
+      <dl><div><dt>Emblema</dt><dd>49 × 45 mm</dd></div><div><dt>Abertura do anel</dt><dd>25 mm de diâmetro</dd></div><div><dt>Material</dt><dd>Plástico PLA, com a cor impressa e não pintada</dd></div><div><dt>Cuidado</dt><dd>Não deixes a anilha num carro ao sol: o PLA amolece com o calor</dd></div></dl>
+    </div>
+  </section>
+  <section class="order" id="order">
+    <div>
+      <h2>Faz a tua encomenda</h2>
+      <p>Diz-nos o que queres. Respondemos por email com o total, os portes e a forma de pagamento. Só pagas depois de confirmares.</p>
+      <p>Só vendemos patrulhas que já imprimimos e aprovámos. Há mais a caminho.</p>
+    </div>
+    <form data-email="" data-subject="Encomenda Layer Patrol" data-none="Escolhe pelo menos uma anilha.">
+      <p class="notice">As encomendas ainda não abriram. Podes experimentar o formulário, mas nada é enviado.</p>
+      <h3>Patrulhas disponíveis</h3>
+      <ul>
+        <li><img src="assets/andorinha.webp" alt="" loading="lazy" draggable="false">
+          <div><strong>Andorinha</strong><span>Andorinha preta sobre azul, com uma faixa branca ao centro.</span><span>Preço confirmado por email</span></div>
+          <label>Quantidade<input type="number" name="qty-andorinha" data-product="Andorinha" min="0" max="99" value="1" inputmode="numeric" required></label></li>
+      </ul>
+      <label>Nome<input name="name" data-label="Nome" autocomplete="name" required></label>
+      <label>Código postal e localidade<input name="place" data-label="Código postal e localidade" required></label>
+      <label>Notas (opcional)<textarea name="notes" data-label="Notas (opcional)" rows="3"></textarea></label>
+      <button class="button">Preparar email</button>
+      <p class="error" role="alert"></p>
+      <div class="result" tabindex="-1" hidden><p>É este o email que será preparado quando as encomendas abrirem:</p><pre></pre></div>
+    </form>
+  </section>
+</main>
+<footer><span class="brand">Layer Patrol</span><p>Este site não guarda os teus dados nem usa cookies.</p></footer>
+</body>
+</html>
