@@ -1,8 +1,5 @@
 @font-face { font-family: Gabarito; src: url(assets/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
-:root { --ink: #12233f; --ground: #e6eef5; --blue: #0056b8; --scarf: #ffc629; --edge: #fff; --on: var(--ink); --drop: 15vw; }
-[data-scarf=green] { --scarf: #00753e; --on: #fff; }
-[data-scarf=blue] { --scarf: #1f6fc4; --on: #fff; }
-[data-scarf=red] { --scarf: #c4202f; --on: #fff; }
+:root { --ink: #12233f; --ground: #e6eef5; --blue: #0056b8; --scarf: #00753e; --edge: #fff; --on: #fff; --drop: 15vw; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body { font: 400 1.125rem/1.55 Gabarito, system-ui, sans-serif; color: var(--ink); background: var(--ground); overflow-x: hidden; }
@@ -16,21 +13,19 @@ a { color: inherit; }
 .button { display: inline-block; font: inherit; font-weight: 700; padding: .7rem 1.6rem; border: 0; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }
 .button:hover { background: #000; }
 
+.hero .button { background: #fff; color: var(--ink); }
+.hero .button:hover { background: var(--ground); }
+.hero :focus-visible { outline-color: #fff; }
+
 /* The hero is a folded neckerchief; the slide sits where it closes. */
-.hero { position: relative; display: grid; justify-items: center; text-align: center; padding: 0 1.5rem; color: var(--on); transition: color .25s; }
-.scarf { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(100% - 14rem); }
+.hero { position: relative; display: grid; justify-items: center; text-align: center; padding: 0 1.5rem; color: var(--on) }
+.scarf { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(100% - 9rem); }
 .scarf::before, .scarf::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--drop)), 50% 100%, 0 calc(100% - var(--drop))); }
 .scarf::before { background: var(--edge); }
-.scarf::after { background: var(--scarf); bottom: 1.4rem; transition: background .25s; }
+.scarf::after { background: var(--scarf); bottom: 1.4rem }
 .hero nav { justify-self: stretch; display: flex; justify-content: space-between; align-items: baseline; max-width: 72rem; width: 100%; margin: 0 auto; padding: 1.25rem 0 3rem; }
 .hero .intro { font-size: 1.3rem; margin: 1.1rem 0 1.5rem; max-width: 34ch; }
 .slide { width: min(25rem, 74vw); height: auto; margin-top: 1.5rem; filter: drop-shadow(0 1.2rem 1.1rem rgb(18 35 63 / .3)); user-select: none; }
-.colours { border: 0; padding: 0; margin-top: 1.5rem; color: var(--ink); display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.1rem; }
-.colours legend { margin: 0 auto .6rem; padding: 0; }
-.colours label { display: flex; align-items: center; gap: .45rem; cursor: pointer; padding: .3rem 0; }
-.colours input { appearance: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--c); border: 3px solid var(--ground); box-shadow: 0 0 0 2px transparent; cursor: pointer; }
-.colours input:checked { box-shadow: 0 0 0 2px var(--ink); }
-.yellow { --c: #ffc629; } .green { --c: #00753e; } .blue { --c: #1f6fc4; } .red { --c: #c4202f; }
 
 section { max-width: 72rem; margin: 0 auto; padding: 6rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
 .how { align-items: center; }
@@ -38,23 +33,26 @@ section { max-width: 72rem; margin: 0 auto; padding: 6rem 1.5rem; display: grid;
 section p { max-width: 46ch; }
 dl { margin-top: 1.75rem; display: grid; gap: .8rem; }
 dt { font-weight: 700; } dd { max-width: 42ch; }
-.order p + p { margin-top: 1rem; }
-form { display: grid; gap: 1.1rem; background: #fff; padding: 2rem; border-radius: 2rem; align-content: start; }
-form > label { display: grid; gap: .3rem; font-weight: 600; }
+.shop { display: block; }
+.shop ul { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 3.5rem 2.5rem; }
+.shop li { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: .5rem; }
+.shop li img { width: 78%; height: auto; justify-self: center; margin-bottom: .75rem; user-select: none; }
+.shop li label { display: grid; grid-template-columns: 1fr 5.5rem; gap: 1rem; align-items: center; padding-top: .5rem; }
+.shop li label span { line-height: 1.3; }
+.shop b { display: block; font-size: 1.35rem; } .shop small { font-size: 1rem; }
+.details { padding-top: 0; }
+.details p + p { margin-top: 1rem; }
+.total { font-weight: 700; font-size: 1.25rem; } .total output { display: block; font-size: 3rem; font-weight: 800; line-height: 1.1; }
+.card { display: grid; gap: 1.1rem; background: #fff; padding: 2rem; border-radius: 2rem; align-content: start; }
+.card > label { display: grid; gap: .3rem; font-weight: 600; }
 form input, textarea { font: inherit; font-weight: 400; color: inherit; width: 100%; padding: .6rem .8rem; border: 2px solid #6b7d96; border-radius: .7rem; background: #fff; }
-form ul { list-style: none; padding: 0; display: grid; gap: 1rem; }
-form li { display: grid; grid-template-columns: 5rem 1fr 6rem; gap: 1rem; align-items: center; }
-form li img { width: 100%; height: auto; }
-form li div { display: grid; font-size: 1rem; line-height: 1.4; }
-form li label { font-size: 1rem; }
 .notice { background: #fff0bd; padding: .8rem 1rem; border-radius: .7rem; }
-.order .error { color: #a81424; font-weight: 600; margin: 0; } .error:empty { display: none; }
+.card .error { color: #a81424; font-weight: 600; margin: 0; } .error:empty { display: none; }
 pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ground); padding: 1rem; border-radius: .7rem; margin-top: .6rem; }
 footer { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: baseline; }
 @media (max-width: 48rem) {
   section { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.25rem; }
-  .scarf { height: calc(100% - 13rem); }
-  form { padding: 1.25rem; border-radius: 1.4rem; }
-  form li { grid-template-columns: 4rem 1fr; } form li label { grid-column: 1 / -1; }
+  .scarf { height: calc(100% - 7rem); }
+  .card { padding: 1.25rem; border-radius: 1.4rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,14 +1,33 @@
 {
   "orderEmail": null,
-  "url": null,
+  "prices": {
+    "single": 3.5,
+    "pack": 20,
+    "packSize": 8
+  },
+  "partsImage": "andorinha-parts.webp",
   "products": [
     {
       "id": "andorinha",
-      "image": "andorinha.webp",
-      "partsImage": "andorinha-parts.webp",
-      "priceEUR": null,
-      "pt": { "name": "Andorinha", "description": "Andorinha preta sobre azul, com uma faixa branca ao centro." },
-      "en": { "name": "Andorinha (swallow)", "description": "A black swallow on blue, with a white stripe down the centre." }
+      "pt": {
+        "name": "Andorinha",
+        "description": "Andorinha preta sobre azul, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Andorinha (swallow)",
+        "description": "A black swallow on blue, with a white stripe down the centre."
+      }
+    },
+    {
+      "id": "corvo",
+      "pt": {
+        "name": "Corvo",
+        "description": "Cabeça de corvo contornada a branco sobre preto, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Corvo (raven)",
+        "description": "A raven’s head outlined in white on black, with a white stripe down the centre."
+      }
     }
   ]
 }
