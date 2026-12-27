@@ -90,6 +90,17 @@
       }
     },
     {
+      "id": "lobo",
+      "pt": {
+        "name": "Lobo",
+        "description": "Cabeça de lobo preta sobre amarelo e preto, contornada a branco na metade preta."
+      },
+      "en": {
+        "name": "Wolf",
+        "description": "A black wolf’s head on yellow and black, outlined in white on the black half."
+      }
+    },
+    {
       "id": "lontra",
       "pt": {
         "name": "Lontra",
@@ -109,6 +120,28 @@
       "en": {
         "name": "Bat",
         "description": "A black bat on blue and black, outlined in white on the black half."
+      }
+    },
+    {
+      "id": "noitibo",
+      "pt": {
+        "name": "Noitibó",
+        "description": "Noitibó preto em voo sobre preto e amarelo, contornado a branco na metade preta."
+      },
+      "en": {
+        "name": "Nightjar",
+        "description": "A black nightjar in flight on black and yellow, outlined in white on the black half."
+      }
+    },
+    {
+      "id": "pantera",
+      "pt": {
+        "name": "Pantera",
+        "description": "Pantera preta sobre amarelo, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Panther",
+        "description": "A black panther on yellow, with a white stripe down the centre."
       }
     },
     {
