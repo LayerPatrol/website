@@ -19,6 +19,17 @@
       }
     },
     {
+      "id": "cavalo",
+      "pt": {
+        "name": "Cavalo",
+        "description": "Cabeça de cavalo preta sobre preto e branco, contornada a branco na metade preta."
+      },
+      "en": {
+        "name": "Cavalo (horse)",
+        "description": "A black horse’s head on black and white, outlined in white on the black half."
+      }
+    },
+    {
       "id": "corvo",
       "pt": {
         "name": "Corvo",
@@ -27,6 +38,17 @@
       "en": {
         "name": "Corvo (raven)",
         "description": "A raven’s head outlined in white on black, with a white stripe down the centre."
+      }
+    },
+    {
+      "id": "morcego",
+      "pt": {
+        "name": "Morcego",
+        "description": "Morcego preto sobre azul e preto, contornado a branco na metade preta."
+      },
+      "en": {
+        "name": "Morcego (bat)",
+        "description": "A black bat on blue and black, outlined in white on the black half."
       }
     }
   ]
