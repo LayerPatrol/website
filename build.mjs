@@ -5,6 +5,8 @@ import text from './src/text.mjs';
 const site = JSON.parse(readFileSync('src/site.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const { single, pack, packSize } = site.prices;
+// Usage measurement (Splunk RUM) exists on the site only when both values are set. The token must be a RUM token: it is public.
+const rum = site.rum?.realm && site.rum?.token ? site.rum : null;
 // Adds a fingerprint, so that browsers fetch a changed file at once.
 const v = f => `${f}?${createHash('sha256').update(readFileSync(existsSync(`src/${f}`) ? `src/${f}` : `docs/${f}`)).digest('hex').slice(0, 8)}`;
 
@@ -27,7 +29,8 @@ function page(l) {
 <link rel="icon" href="data:,">
 <link rel="preload" href="${up}assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}${v('style.css')}">
-<script src="${up}${v('site.js')}" defer></script>
+<script src="${up}${v('site.js')}" defer></script>${rum ? `
+<script src="${up}${v('usage.js')}" data-realm="${esc(rum.realm)}" data-token="${esc(rum.token)}" defer></script>` : ''}
 </head>
 <body>
 <header class="hero">
@@ -80,7 +83,12 @@ ${[[t.single, single, ''], [t.pack(packSize), pack, ` <small>${esc(t.each(money(
     </div>
   </section>
 </main>
-<footer><span class="brand">Layer Patrol</span><p>${esc(t.privacy)}</p></footer>
+<footer><span class="brand">Layer Patrol</span><p>${esc(rum ? t.privacyRum : t.privacy)}</p>${rum ? `<button type="button" id="choices">${esc(t.choices)}</button>` : ''}</footer>${rum ? `
+<section class="consent" role="region" aria-labelledby="consent-title" tabindex="-1" hidden>
+  <h2 id="consent-title">${esc(t.consentTitle)}</h2>
+  <p>${esc(t.consent)}</p>
+  <div><button type="button" class="button" value="yes">${esc(t.accept)}</button><button type="button" class="button" value="no">${esc(t.decline)}</button></div>
+</section>` : ''}
 </body>
 </html>
 `;
@@ -88,6 +96,6 @@ ${[[t.single, single, ''], [t.pack(packSize), pack, ` <small>${esc(t.each(money(
 mkdirSync('docs/en', { recursive: true });
 writeFileSync('docs/index.html', page('pt'));
 writeFileSync('docs/en/index.html', page('en'));
-for (const f of ['style.css', 'site.js']) copyFileSync(`src/${f}`, `docs/${f}`);
+for (const f of ['style.css', 'site.js', 'usage.js']) copyFileSync(`src/${f}`, `docs/${f}`);
 writeFileSync('docs/.nojekyll', '');
 console.log(`Built 2 pages, ${site.products.length} product(s)`);

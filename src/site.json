@@ -1,5 +1,9 @@
 {
   "orderEmail": null,
+  "rum": {
+    "realm": null,
+    "token": null
+  },
   "prices": {
     "single": 3.5,
     "pack": 20,

@@ -5,6 +5,11 @@ const money = n => '€' + new Intl.NumberFormat(form.dataset.lang, { minimumFra
 const total = () => money(items.reduce((sum, i) => sum + Math.max(0, Math.floor(+i.value || 0)) * i.dataset.price, 0));
 const showTotal = () => { form.querySelector('output').textContent = total(); };
 form.addEventListener('input', showTotal);
+// Shop steps for usage measurement. Never put anything typed in the name, town or notes fields in here.
+const step = (name, detail) => document.dispatchEvent(new CustomEvent('shop', { detail: { name, ...detail } }));
+form.addEventListener('change', ({ target: i }) => {
+  if (i.dataset.item && i.checkValidity()) step('shop.quantity', { item: i.name, quantity: +i.value });
+});
 showTotal();
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -18,6 +23,7 @@ form.addEventListener('submit', event => {
   const body = lines.join('\n');
   result.querySelector('pre').textContent = body;
   result.focus();
+  step('shop.order_prepared', { items: items.filter(i => +i.value > 0).map(i => `${i.name}:${+i.value}`).join(','), total: items.reduce((sum, i) => sum + i.value * i.dataset.price, 0) });
   const { email, subject } = form.dataset;
   if (email) location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 });

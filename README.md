@@ -5,6 +5,7 @@ Static shop for 3D printed neckerchief slides, in Portuguese (`/`) and English (
 - `src/site.json`: products, prices and the order email
 - `src/text.mjs`: all text, in both languages
 - `src/site.js`: the order form
+- `src/usage.js`: Splunk RUM, loaded only after a visitor accepts. It is off until `rum.realm` and `rum.token` are set in `src/site.json`; use a RUM token only, because it is public
 - `docs/`: the built site, for GitHub Pages (branch `main`, folder `/docs`)
 
 After a change, run `node build.mjs` (Node 20 or later, no packages to install) and commit `docs/` too.

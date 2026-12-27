@@ -56,3 +56,10 @@ footer { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; display: f
   .card { padding: 1.25rem; border-radius: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+footer button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.consent { position: fixed; z-index: 5; inset: auto 1rem 1rem auto; display: block; max-width: 30rem; margin: 0; padding: 1.4rem; background: #fff; border: 3px solid var(--ink); border-radius: 1.4rem; font-size: 1rem; line-height: 1.45; }
+.consent[hidden] { display: none; }
+.consent h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+.consent div { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+@media (max-width: 34rem) { .consent { inset: auto .6rem .6rem; padding: 1rem; } }
