@@ -90,6 +90,28 @@
       }
     },
     {
+      "id": "hiena",
+      "pt": {
+        "name": "Hiena",
+        "description": "Hiena preta sobre amarelo e branco."
+      },
+      "en": {
+        "name": "Hyena",
+        "description": "A black hyena on yellow and white."
+      }
+    },
+    {
+      "id": "koala",
+      "pt": {
+        "name": "Koala",
+        "description": "Koala preto sobre preto e amarelo, contornado a branco na metade preta."
+      },
+      "en": {
+        "name": "Koala",
+        "description": "A black koala on black and yellow, outlined in white on the black half."
+      }
+    },
+    {
       "id": "lobo",
       "pt": {
         "name": "Lobo",
