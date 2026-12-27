@@ -46,6 +46,17 @@
       }
     },
     {
+      "id": "carneiro",
+      "pt": {
+        "name": "Carneiro",
+        "description": "Cabeça de carneiro preta sobre castanho, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Ram",
+        "description": "A black ram’s head on brown, with a white stripe down the centre."
+      }
+    },
+    {
       "id": "cavalo",
       "pt": {
         "name": "Cavalo",
@@ -79,6 +90,17 @@
       }
     },
     {
+      "id": "lontra",
+      "pt": {
+        "name": "Lontra",
+        "description": "Lontra preta sobre castanho e branco."
+      },
+      "en": {
+        "name": "Otter",
+        "description": "A black otter on brown and white."
+      }
+    },
+    {
       "id": "morcego",
       "pt": {
         "name": "Morcego",
@@ -109,6 +131,17 @@
       "en": {
         "name": "Bull",
         "description": "A black bull’s head on red, with a white stripe down the centre."
+      }
+    },
+    {
+      "id": "urso",
+      "pt": {
+        "name": "Urso",
+        "description": "Urso preto de pé sobre castanho e preto, contornado a branco na metade preta."
+      },
+      "en": {
+        "name": "Bear",
+        "description": "A black bear standing on brown and black, outlined in white on the black half."
       }
     }
   ]
