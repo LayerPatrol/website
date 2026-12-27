@@ -25,7 +25,7 @@
         "description": "Cabeça de búfalo preta, de olho vermelho, sobre vermelho e branco."
       },
       "en": {
-        "name": "Búfalo (buffalo)",
+        "name": "Buffalo",
         "description": "A black buffalo’s head with a red eye, on red and white."
       }
     },
@@ -58,7 +58,7 @@
         "description": "Foca preta sobre vermelho e preto, contornada a branco na metade preta."
       },
       "en": {
-        "name": "Foca (seal)",
+        "name": "Seal",
         "description": "A black seal on red and black, outlined in white on the black half."
       }
     },
@@ -80,7 +80,7 @@
         "description": "Suricata preta de pé sobre vermelho e preto, contornada a branco na metade preta."
       },
       "en": {
-        "name": "Suricata (meerkat)",
+        "name": "Meerkat",
         "description": "A black meerkat standing on red and black, outlined in white on the black half."
       }
     },
@@ -91,7 +91,7 @@
         "description": "Cabeça de touro preta sobre vermelho, com uma faixa branca ao centro."
       },
       "en": {
-        "name": "Touro (bull)",
+        "name": "Bull",
         "description": "A black bull’s head on red, with a white stripe down the centre."
       }
     }
