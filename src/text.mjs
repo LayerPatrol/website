@@ -23,9 +23,10 @@ export default {
     none: 'Escolhe pelo menos uma anilha.', subject: 'Encomenda Layer Patrol',
     privacy: 'Este site não guarda os teus dados nem usa cookies.',
     privacyRum: 'Só medimos a utilização do site se aceitares. O que escreves nos campos de nome, localidade e notas não é medido.',
+    privacyLink: 'Como tratamos os teus dados',
     choices: 'Opções de privacidade',
     consentTitle: 'Podemos medir a utilização do site?',
-    consent: 'Queremos saber que páginas e patrulhas são vistas e se há erros. Para isso, o serviço Splunk usa um cookie e recebe dados técnicos, como o endereço IP e o tipo de browser. O site funciona igual se recusares. Se tens menos de 13 anos, pede a um adulto para escolher.',
+    consent: 'Queremos saber que páginas e patrulhas são vistas e se há erros. Para isso, um serviço externo usa um cookie e recebe dados técnicos, como o endereço IP e o tipo de browser. O site funciona igual se recusares. Se tens menos de 13 anos, pede a um adulto para escolher.',
     accept: 'Aceitar', decline: 'Recusar',
   },
   en: {
@@ -52,9 +53,10 @@ export default {
     none: 'Choose at least one woggle.', subject: 'Layer Patrol order',
     privacy: 'This site does not store your details or use cookies.',
     privacyRum: 'We only measure how the site is used if you accept. What you type in the name, town and notes fields is not measured.',
+    privacyLink: 'How we handle your data',
     choices: 'Privacy choices',
     consentTitle: 'Can we measure how the site is used?',
-    consent: 'We want to know which pages and patrols people look at, and whether anything breaks. For this, the Splunk service uses a cookie and receives technical data such as your IP address and browser type. The site works the same if you decline. If you are under 13, ask an adult to choose.',
+    consent: 'We want to know which pages and patrols people look at, and whether anything breaks. For this, an external service uses a cookie and receives technical data such as your IP address and browser type. The site works the same if you decline. If you are under 13, ask an adult to choose.',
     accept: 'Accept', decline: 'Decline',
   },
 };

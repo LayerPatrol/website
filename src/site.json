@@ -4,6 +4,18 @@
     "realm": "eu1",
     "token": "X3MeIbiZTbLx3ncBfdasLA"
   },
+  "privacy": {
+    "name": null,
+    "email": null,
+    "usageRetention": {
+      "pt": null,
+      "en": null
+    },
+    "orderRetention": {
+      "pt": null,
+      "en": null
+    }
+  },
   "prices": {
     "single": 3.5,
     "pack": 20,

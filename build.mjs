@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import text from './src/text.mjs';
+import privacy from './src/privacy.mjs';
 const site = JSON.parse(readFileSync('src/site.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const { single, pack, packSize } = site.prices;
@@ -14,6 +15,46 @@ const v = f => `${f}?${createHash('sha256').update(readFileSync(existsSync(`src/
 const leaked = ['src', 'docs'].flatMap(d => readdirSync(d, { recursive: true })).filter(f => /\.(svg|3mf|stl|step|obj|vectorcraft)$/i.test(f));
 if (leaked.length) throw new Error(`Design files must not be published: ${leaked.join(', ')}`);
 for (const f of [site.partsImage, ...site.products.map(p => `${p.id}.webp`)]) if (!existsSync(`docs/assets/${f}`)) throw new Error(`Missing image: ${f}`);
+
+const pv = site.privacy, value = (k, l) => pv[k]?.[l] ?? (typeof pv[k] === 'string' ? pv[k] : null);
+const complete = ['pt', 'en'].every(l => Object.keys(privacy[l].missing).every(k => value(k, l)));
+const policy = complete ? (l, up) => `${up}${l === 'pt' ? '' : 'en/'}${privacy[l].path}/` : null;
+
+const foot = (l, up) => {
+  const t = text[l];
+  return `<footer><span class="brand">Layer Patrol</span><p>${esc(rum ? t.privacyRum : t.privacy)}</p>${policy ? `<a href="${policy(l, up)}">${esc(t.privacyLink)}</a>` : ''}${rum ? `<button type="button" id="choices">${esc(t.choices)}</button>` : ''}</footer>${rum ? `
+<section class="consent" role="region" aria-labelledby="consent-title" tabindex="-1" hidden>
+  <h2 id="consent-title">${esc(t.consentTitle)}</h2>
+  <p>${esc(t.consent)}${policy ? ` <a href="${policy(l, up)}">${esc(t.privacyLink)}</a>` : ''}</p>
+  <div><button type="button" class="button" value="yes">${esc(t.accept)}</button><button type="button" class="button" value="no">${esc(t.decline)}</button></div>
+</section>` : ''}`;
+};
+
+function privacyPage(l, up, css, home, other) {
+  const t = text[l], p = privacy[l];
+  const f = k => value(k, l) ? esc(value(k, l)) : `<mark>[${esc(p.missing[k])}]</mark>`;
+  return `<!DOCTYPE html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}, Layer Patrol</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="${css}">${rum && complete ? `\n<script src="${up}${v('usage.js')}" data-realm="${esc(rum.realm)}" data-token="${esc(rum.token)}" defer></script>` : ''}
+</head>
+<body>
+<header class="plain"><nav><a href="${other}" lang="${t.otherLang}" hreflang="${t.otherLang}">${t.other}</a></nav><a class="brand" href="${home}">Layer Patrol</a></header>
+<main class="policy">
+  <h1>${esc(p.title)}</h1>
+  <p>${esc(p.updated)}</p>
+${p.sections(f).map(([h, ps]) => `  <h2>${esc(h)}</h2>\n${ps.map(x => `  <p>${x}</p>`).join('\n')}`).join('\n')}
+  <p><a href="${home}">${esc(p.back)}</a></p>
+</main>
+${complete ? foot(l, up) : ''}
+</body>
+</html>
+`;
+}
 
 function page(l) {
   const t = text[l], up = l === 'pt' ? '' : '../', hero = site.products[0];
@@ -83,12 +124,7 @@ ${[[t.single, single, ''], [t.pack(packSize), pack, ` <small>${esc(t.each(money(
     </div>
   </section>
 </main>
-<footer><span class="brand">Layer Patrol</span><p>${esc(rum ? t.privacyRum : t.privacy)}</p>${rum ? `<button type="button" id="choices">${esc(t.choices)}</button>` : ''}</footer>${rum ? `
-<section class="consent" role="region" aria-labelledby="consent-title" tabindex="-1" hidden>
-  <h2 id="consent-title">${esc(t.consentTitle)}</h2>
-  <p>${esc(t.consent)}</p>
-  <div><button type="button" class="button" value="yes">${esc(t.accept)}</button><button type="button" class="button" value="no">${esc(t.decline)}</button></div>
-</section>` : ''}
+${foot(l, up)}
 </body>
 </html>
 `;
@@ -98,4 +134,14 @@ writeFileSync('docs/index.html', page('pt'));
 writeFileSync('docs/en/index.html', page('en'));
 for (const f of ['style.css', 'site.js', 'usage.js']) copyFileSync(`src/${f}`, `docs/${f}`);
 writeFileSync('docs/.nojekyll', '');
+if (complete) {
+  mkdirSync('docs/privacidade', { recursive: true }); mkdirSync('docs/en/privacy', { recursive: true });
+  writeFileSync('docs/privacidade/index.html', privacyPage('pt', '../', `../${v('style.css')}`, '../', '../en/privacy/'));
+  writeFileSync('docs/en/privacy/index.html', privacyPage('en', '../../', `../../${v('style.css')}`, '../', '../../privacidade/'));
+} else {
+  mkdirSync('preview', { recursive: true });
+  writeFileSync('preview/privacidade.html', privacyPage('pt', '', '../docs/style.css', '../docs/index.html', 'privacy.html'));
+  writeFileSync('preview/privacy.html', privacyPage('en', '', '../docs/style.css', '../docs/en/index.html', 'privacidade.html'));
+  console.log('Privacy page has placeholders: built in preview/, not published');
+}
 console.log(`Built 2 pages, ${site.products.length} product(s)`);

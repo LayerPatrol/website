@@ -63,3 +63,11 @@ footer button { font: inherit; color: inherit; background: none; border: 0; padd
 .consent h2 { font-size: 1.35rem; margin-bottom: .5rem; }
 .consent div { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
 @media (max-width: 34rem) { .consent { inset: auto .6rem .6rem; padding: 1rem; } }
+
+.plain { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; }
+.plain .brand { text-decoration: none; }
+.policy { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.policy h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: .75rem; }
+.policy h2 { font-size: 1.5rem; margin: 2.25rem 0 .6rem; }
+.policy p + p { margin-top: .8rem; }
+mark { background: #ffe27a; color: inherit; padding: 0 .2em; }
