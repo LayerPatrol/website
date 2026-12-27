@@ -15,7 +15,7 @@ for (const f of [site.partsImage, ...site.products.map(p => `${p.id}.webp`)]) if
 
 function page(l) {
   const t = text[l], up = l === 'pt' ? '' : '../', hero = site.products[0];
-  const money = n => new Intl.NumberFormat(t.lang, { style: 'currency', currency: 'EUR' }).format(n);
+  const money = n => '€' + new Intl.NumberFormat(t.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const pic = f => up + v(`assets/${f}`);
   return `<!DOCTYPE html>
 <html lang="${t.lang}">

@@ -1,7 +1,7 @@
 // ORDERING: the only part to replace when a payment provider is chosen.
 const form = document.querySelector('form');
 const items = [...form.querySelectorAll('[data-item]')];
-const money = n => new Intl.NumberFormat(form.dataset.lang, { style: 'currency', currency: 'EUR' }).format(n);
+const money = n => '€' + new Intl.NumberFormat(form.dataset.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 const total = () => money(items.reduce((sum, i) => sum + Math.max(0, Math.floor(+i.value || 0)) * i.dataset.price, 0));
 const showTotal = () => { form.querySelector('output').textContent = total(); };
 form.addEventListener('input', showTotal);
