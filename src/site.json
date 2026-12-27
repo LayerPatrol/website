@@ -1,8 +1,8 @@
 {
   "orderEmail": null,
   "rum": {
-    "realm": null,
-    "token": null
+    "realm": "eu1",
+    "token": "X3MeIbiZTbLx3ncBfdasLA"
   },
   "prices": {
     "single": 3.5,

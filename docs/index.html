@@ -9,6 +9,7 @@
 <link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?417c28b5">
 <script src="site.js?9f23c606" defer></script>
+<script src="usage.js?5cf3ec06" data-realm="eu1" data-token="X3MeIbiZTbLx3ncBfdasLA" defer></script>
 </head>
 <body>
 <header class="hero">
@@ -111,6 +112,11 @@
     </div>
   </section>
 </main>
-<footer><span class="brand">Layer Patrol</span><p>Este site não guarda os teus dados nem usa cookies.</p></footer>
+<footer><span class="brand">Layer Patrol</span><p>Só medimos a utilização do site se aceitares. O que escreves nos campos de nome, localidade e notas não é medido.</p><button type="button" id="choices">Opções de privacidade</button></footer>
+<section class="consent" role="region" aria-labelledby="consent-title" tabindex="-1" hidden>
+  <h2 id="consent-title">Podemos medir a utilização do site?</h2>
+  <p>Queremos saber que páginas e patrulhas são vistas e se há erros. Para isso, o serviço Splunk usa um cookie e recebe dados técnicos, como o endereço IP e o tipo de browser. O site funciona igual se recusares. Se tens menos de 13 anos, pede a um adulto para escolher.</p>
+  <div><button type="button" class="button" value="yes">Aceitar</button><button type="button" class="button" value="no">Recusar</button></div>
+</section>
 </body>
 </html>
