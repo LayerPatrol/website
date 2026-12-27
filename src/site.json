@@ -19,6 +19,17 @@
       }
     },
     {
+      "id": "bufalo",
+      "pt": {
+        "name": "Búfalo",
+        "description": "Cabeça de búfalo preta, de olho vermelho, sobre vermelho e branco."
+      },
+      "en": {
+        "name": "Búfalo (buffalo)",
+        "description": "A black buffalo’s head with a red eye, on red and white."
+      }
+    },
+    {
       "id": "cavalo",
       "pt": {
         "name": "Cavalo",
@@ -41,6 +52,17 @@
       }
     },
     {
+      "id": "foca",
+      "pt": {
+        "name": "Foca",
+        "description": "Foca preta sobre vermelho e preto, contornada a branco na metade preta."
+      },
+      "en": {
+        "name": "Foca (seal)",
+        "description": "A black seal on red and black, outlined in white on the black half."
+      }
+    },
+    {
       "id": "morcego",
       "pt": {
         "name": "Morcego",
@@ -49,6 +71,28 @@
       "en": {
         "name": "Bat",
         "description": "A black bat on blue and black, outlined in white on the black half."
+      }
+    },
+    {
+      "id": "suricata",
+      "pt": {
+        "name": "Suricata",
+        "description": "Suricata preta de pé sobre vermelho e preto, contornada a branco na metade preta."
+      },
+      "en": {
+        "name": "Suricata (meerkat)",
+        "description": "A black meerkat standing on red and black, outlined in white on the black half."
+      }
+    },
+    {
+      "id": "touro",
+      "pt": {
+        "name": "Touro",
+        "description": "Cabeça de touro preta sobre vermelho, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Touro (bull)",
+        "description": "A black bull’s head on red, with a white stripe down the centre."
       }
     }
   ]
