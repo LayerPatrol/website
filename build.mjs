@@ -6,8 +6,6 @@ import privacy from './src/privacy.mjs';
 const site = JSON.parse(readFileSync('src/site.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const { single, pack, packSize } = site.prices;
-// Usage measurement (Splunk RUM) exists on the site only when both values are set. The token must be a RUM token: it is public.
-const rum = site.rum?.realm && site.rum?.token ? site.rum : null;
 // Adds a fingerprint, so that browsers fetch a changed file at once.
 const v = f => `${f}?${createHash('sha256').update(readFileSync(existsSync(`src/${f}`) ? `src/${f}` : `docs/${f}`)).digest('hex').slice(0, 8)}`;
 
@@ -18,6 +16,9 @@ for (const f of [site.partsImage, ...site.products.map(p => `${p.id}.webp`)]) if
 
 const pv = site.privacy, value = (k, l) => pv[k]?.[l] ?? (typeof pv[k] === 'string' ? pv[k] : null);
 const complete = ['pt', 'en'].every(l => Object.keys(privacy[l].missing).every(k => value(k, l)));
+// Usage measurement (Splunk RUM) runs only when both values are set AND the privacy page is published.
+// The token must be a RUM token: it is public.
+const rum = complete && site.rum?.realm && site.rum?.token ? site.rum : null;
 const policy = complete ? (l, up) => `${up}${l === 'pt' ? '' : 'en/'}${privacy[l].path}/` : null;
 
 const foot = (l, up) => {
@@ -142,6 +143,6 @@ if (complete) {
   mkdirSync('preview', { recursive: true });
   writeFileSync('preview/privacidade.html', privacyPage('pt', '', '../docs/style.css', '../docs/index.html', 'privacy.html'));
   writeFileSync('preview/privacy.html', privacyPage('en', '', '../docs/style.css', '../docs/en/index.html', 'privacidade.html'));
-  console.log('Privacy page has placeholders: built in preview/, not published');
+  console.log('Privacy page has placeholders: built in preview/, not published. Usage measurement stays off');
 }
 console.log(`Built 2 pages, ${site.products.length} product(s)`);
