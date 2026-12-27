@@ -14,7 +14,7 @@
         "description": "Andorinha preta sobre azul, com uma faixa branca ao centro."
       },
       "en": {
-        "name": "Andorinha (swallow)",
+        "name": "Swallow",
         "description": "A black swallow on blue, with a white stripe down the centre."
       }
     },
@@ -25,7 +25,7 @@
         "description": "Cabeça de cavalo preta sobre preto e branco, contornada a branco na metade preta."
       },
       "en": {
-        "name": "Cavalo (horse)",
+        "name": "Horse",
         "description": "A black horse’s head on black and white, outlined in white on the black half."
       }
     },
@@ -36,7 +36,7 @@
         "description": "Cabeça de corvo contornada a branco sobre preto, com uma faixa branca ao centro."
       },
       "en": {
-        "name": "Corvo (raven)",
+        "name": "Raven",
         "description": "A raven’s head outlined in white on black, with a white stripe down the centre."
       }
     },
@@ -47,7 +47,7 @@
         "description": "Morcego preto sobre azul e preto, contornado a branco na metade preta."
       },
       "en": {
-        "name": "Morcego (bat)",
+        "name": "Bat",
         "description": "A black bat on blue and black, outlined in white on the black half."
       }
     }
