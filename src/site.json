@@ -68,6 +68,17 @@
       }
     },
     {
+      "id": "cegonha",
+      "pt": {
+        "name": "Cegonha",
+        "description": "Cegonha preta de pé sobre azul e branco."
+      },
+      "en": {
+        "name": "Stork",
+        "description": "A black stork standing on blue and white."
+      }
+    },
+    {
       "id": "corvo",
       "pt": {
         "name": "Corvo",
@@ -87,6 +98,17 @@
       "en": {
         "name": "Seal",
         "description": "A black seal on red and black, outlined in white on the black half."
+      }
+    },
+    {
+      "id": "golfinho",
+      "pt": {
+        "name": "Golfinho",
+        "description": "Golfinho preto, de olho azul, sobre azul e branco."
+      },
+      "en": {
+        "name": "Dolphin",
+        "description": "A black dolphin with a blue eye, on blue and white."
       }
     },
     {
@@ -131,6 +153,17 @@
       "en": {
         "name": "Otter",
         "description": "A black otter on brown and white."
+      }
+    },
+    {
+      "id": "mocho",
+      "pt": {
+        "name": "Mocho",
+        "description": "Cabeça de mocho preta, de olho azul, sobre azul, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Owl",
+        "description": "A black owl’s head with a blue eye, on blue, with a white stripe down the centre."
       }
     },
     {
