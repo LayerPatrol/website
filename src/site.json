@@ -24,6 +24,17 @@
   "partsImage": "andorinha-parts.webp",
   "products": [
     {
+      "id": "aguia",
+      "pt": {
+        "name": "Águia",
+        "description": "Cabeça de águia preta, com contorno e olho brancos, sobre verde e preto."
+      },
+      "en": {
+        "name": "Eagle",
+        "description": "A black eagle’s head with a white outline and eye, on green and black."
+      }
+    },
+    {
       "id": "andorinha",
       "pt": {
         "name": "Andorinha",
@@ -156,6 +167,17 @@
       }
     },
     {
+      "id": "macarico",
+      "pt": {
+        "name": "Maçarico",
+        "description": "Cabeça de maçarico preta, de bico longo e curvo e olho verde, sobre verde, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Curlew",
+        "description": "A black curlew’s head with a long curved beak and a green eye, on green, with a white stripe down the centre."
+      }
+    },
+    {
       "id": "mocho",
       "pt": {
         "name": "Mocho",
@@ -197,6 +219,28 @@
       "en": {
         "name": "Panther",
         "description": "A black panther on yellow, with a white stripe down the centre."
+      }
+    },
+    {
+      "id": "ra",
+      "pt": {
+        "name": "Rã",
+        "description": "Rã preta vista de cima sobre verde e branco."
+      },
+      "en": {
+        "name": "Frog",
+        "description": "A black frog seen from above on green and white."
+      }
+    },
+    {
+      "id": "raposa",
+      "pt": {
+        "name": "Raposa",
+        "description": "Cabeça de raposa preta, de olhos verdes, sobre verde, com uma faixa branca ao centro."
+      },
+      "en": {
+        "name": "Fox",
+        "description": "A black fox’s head with green eyes, on green, with a white stripe down the centre."
       }
     },
     {
