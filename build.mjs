@@ -6,6 +6,8 @@ import privacy from './src/privacy.mjs';
 const site = JSON.parse(readFileSync('src/site.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const { single, pack, packSize } = site.prices;
+// With "ordering": false the pages show the woggles only: no prices, quantities, parts section or order form.
+const ordering = site.ordering;
 // Adds a fingerprint, so that browsers fetch a changed file at once.
 const v = f => `${f}?${createHash('sha256').update(readFileSync(existsSync(`src/${f}`) ? `src/${f}` : `docs/${f}`)).digest('hex').slice(0, 8)}`;
 
@@ -71,7 +73,7 @@ function page(l) {
 <link rel="icon" href="data:,">
 <link rel="preload" href="${up}assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}${v('style.css')}">
-<script src="${up}${v('site.js')}" defer></script>${rum ? `
+${ordering ? `<script src="${up}${v('site.js')}" defer></script>` : ''}${rum ? `
 <script src="${up}${v('usage.js')}" data-realm="${esc(rum.realm)}" data-token="${esc(rum.token)}" defer></script>` : ''}
 </head>
 <body>
@@ -80,25 +82,30 @@ function page(l) {
   <nav><span class="brand">Layer Patrol</span><a href="${l === 'pt' ? 'en/' : '../'}" lang="${t.otherLang}" hreflang="${t.otherLang}">${t.other}</a></nav>
   <h1>${esc(t.h1)}</h1>
   <p class="intro">${esc(t.intro)}</p>
-  <a class="button" href="#order">${esc(t.cta)}</a>
+  <a class="button" href="#${ordering ? 'order' : 'patrols'}">${esc(ordering ? t.cta : t.browse)}</a>
   <img class="slide" src="${pic(`${hero.id}.webp`)}" alt="${esc(t.alt(hero[l].name))}" draggable="false">
+  <script>
+    // A different woggle on each visit. Runs before the first one is drawn, so nothing flickers.
+    { const all = ${JSON.stringify(site.products.map(p => [pic(`${p.id}.webp`), t.alt(p[l].name)])).replace(/</g, '\\u003c')};
+      const slide = document.querySelector('.slide'); [slide.src, slide.alt] = all[Math.floor(Math.random() * all.length)]; }
+  </script>
 </header>
 <main>
-  <form id="order" data-email="${esc(site.orderEmail ?? '')}" data-subject="${esc(t.subject)}" data-none="${esc(t.none)}" data-total="${esc(t.total)}" data-lang="${t.lang}" data-pack-size="${packSize}">
-  <section class="shop">
+${ordering ? `  <form id="order" data-email="${esc(site.orderEmail ?? '')}" data-subject="${esc(t.subject)}" data-none="${esc(t.none)}" data-total="${esc(t.total)}" data-lang="${t.lang}" data-pack-size="${packSize}">
+` : ''}  <section class="shop" id="patrols">
     <h2>${esc(t.productsTitle)}</h2>
-    <p>${esc(t.hint(packSize, money(pack)))}</p>
-    <ul>${site.products.map(p => `
+${ordering ? `    <p>${esc(t.hint(packSize, money(pack)))}</p>
+` : ''}    <ul>${site.products.map(p => `
       <li>
         <img src="${pic(`${p.id}.webp`)}" alt="${esc(t.alt(p[l].name))}" loading="lazy" draggable="false">
         <h3>${esc(p[l].name)}</h3>
         <p>${esc(p[l].description)}</p>
-${[[t.single, single, ''], [t.pack(packSize), pack, ` <small>${esc(t.each(money(pack / packSize)))}</small>`]].map(([label, price, note], i) => `        <label><span>${esc(label)}<b>${money(price)}</b>${note}</span><input type="number" name="${p.id}-${i ? 'pack' : 'single'}" data-item="${esc(`${p[l].name}, ${label}`)}" data-price="${price}" min="0" max="99" value="0" inputmode="numeric" required></label>`).join('\n')}
+${!ordering ? '' : [[t.single, single, ''], [t.pack(packSize), pack, ` <small>${esc(t.each(money(pack / packSize)))}</small>`]].map(([label, price, note], i) => `        <label><span>${esc(label)}<b>${money(price)}</b>${note}</span><input type="number" name="${p.id}-${i ? 'pack' : 'single'}" data-item="${esc(`${p[l].name}, ${label}`)}" data-price="${price}" min="0" max="99" value="0" inputmode="numeric" required></label>`).join('\n')}
       </li>`).join('')}
     </ul>
     <p>${esc(t.more)}</p>
   </section>
-  <section class="details">
+${ordering ? `  <section class="details">
     <div>
       <h2>${esc(t.orderTitle)}</h2>
       <p>${esc(t.orderIntro)}</p>
@@ -124,7 +131,7 @@ ${[[t.single, single, ''], [t.pack(packSize), pack, ` <small>${esc(t.each(money(
       <dl>${t.facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     </div>
   </section>
-</main>
+` : ''}</main>
 ${foot(l, up)}
 </body>
 </html>
