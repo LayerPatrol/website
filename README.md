@@ -1,6 +1,6 @@
 # Layer Patrol website
 
-Static shop for 3D printed neckerchief slides, in Portuguese (`/`) and English (`/en/`).
+Static shop for neckerchief slides, in Portuguese (`/`) and English (`/en/`).
 
 - `src/site.json`: products, prices and the order email. `ordering: false` hides prices, quantities, the parts section and the order form; `true` brings them back
 - `src/text.mjs`: all text, in both languages
@@ -13,6 +13,6 @@ After a change, run `node build.mjs` (Node 20 or later, no packages to install) 
 
 With `ordering` on, while `orderEmail` is `null`, the site says that orders are not open.
 
-**This repository is public.** Never add badge artwork or print files. The build stops if it finds one. Product pictures are isometric renders only.
+**This repository is public.** Never add badge artwork or production files. The build stops if it finds one. Product pictures are isometric renders only.
 
 The badge designs and pictures are not licensed for reuse. The Gabarito font is under the SIL Open Font License (`docs/assets/gabarito-LICENSE.txt`).
