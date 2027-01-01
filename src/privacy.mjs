@@ -7,7 +7,7 @@ export default {
     sections: (f, on) => [
       ['Quem é responsável', [`A loja Layer Patrol é gerida por ${f('name')} (NIPC ${f('taxNumber')}). Para qualquer questão sobre os teus dados, escreve para ${f('email')}.`]],
       on.newsletter && ['Quando pedes que te avisemos', [
-        'Guardamos o teu nome, apelido e endereço de email e a data em que te inscreveste, para te tratarmos pelo nome, te avisarmos quando a loja abrir e, de vez em quando, te contarmos novidades sobre as patrulhas. Só o fazemos porque nos deste autorização, e só depois de confirmares no email que te enviamos.',
+        'Guardamos o teu nome, apelido e endereço de email, a data em que te inscreveste e a autorização que nos deste, para te tratarmos pelo nome, te avisarmos quando a loja abrir e, de vez em quando, te contarmos novidades sobre as patrulhas. Só o fazemos porque nos deste autorização, e só depois de confirmares no email que te enviamos.',
         'Quem guarda a lista e envia os emails por nós é a Brevo, uma empresa francesa. A Brevo também nos pode dizer se um email foi aberto e em que ligações se carregou.',
         `Guardamos estes dados até cancelares a inscrição. Podes fazê-lo quando quiseres, na ligação que está no fundo de cada email, ou escrevendo para ${f('email')}.`]],
       on.ordering && ['Quando fazes uma encomenda', [
@@ -35,7 +35,7 @@ export default {
     sections: (f, on) => [
       ['Who is responsible', [`The Layer Patrol shop is run by ${f('name')} (Portuguese company number ${f('taxNumber')}). For any question about your data, write to ${f('email')}.`]],
       on.newsletter && ['When you ask to be told', [
-        'We keep your first and last name, your email address and the date you signed up, so that we can address you by name, tell you when the shop opens and, now and then, share news about the patrols. We only do this because you gave us permission, and only after you confirm in the email we send you.',
+        'We keep your first and last name, your email address, the date you signed up and the permission you gave us, so that we can address you by name, tell you when the shop opens and, now and then, share news about the patrols. We only do this because you gave us permission, and only after you confirm in the email we send you.',
         'Brevo, a French company, keeps the list and sends the emails for us. Brevo can also tell us whether an email was opened and which links were pressed.',
         `We keep these details until you unsubscribe. You can do that at any time with the link at the bottom of every email, or by writing to ${f('email')}.`]],
       on.ordering && ['When you place an order', [
