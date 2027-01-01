@@ -68,7 +68,7 @@ pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background:
 .news p { margin-top: .75rem; } .news .small { font-size: 1rem; line-height: 1.45; margin: 0; } .news .error { margin: 0; }
 .news .check { grid-template-columns: auto 1fr; gap: .7rem; align-items: start; font-weight: 400; }
 .news .check input { width: 1.35rem; height: 1.35rem; margin: .15rem 0 0; accent-color: var(--ink); }
-.trap { position: absolute; left: -99rem; }
+.trap { display: none; }   /* spam trap: still sent, never shown */
 .button:disabled { opacity: .6; cursor: default; }
 footer { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: baseline; }
 @media (max-width: 48rem) {
