@@ -7,8 +7,8 @@
 <meta name="description" content="Woggles (neckerchief slides) for Scouts, with your patrol’s animal.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="../assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?07dde8bb">
-
+<link rel="stylesheet" href="../style.css?bdb2bc29">
+<script src="../subscribe.js?c4304aa0" defer></script>
 </head>
 <body>
 <header class="hero">
@@ -17,6 +17,7 @@
   <h1>Your patrol on your neckerchief</h1>
   <p class="intro">Woggles (neckerchief slides) for Scouts, with your patrol’s animal.</p>
   <a class="button" href="#patrols">See the patrols</a>
+  <a class="tell" href="#news">Tell me when it opens</a>
   <img class="slide" src="../assets/aguia.webp?551db429" alt="Eagle woggle, isometric view" draggable="false">
   <script>
     // A different woggle on each visit. Runs before the first one is drawn, so nothing flickers.
@@ -169,7 +170,23 @@
     </ul>
     <p>More patrols are on the way.</p>
   </section>
+  <section class="news" id="news">
+    <div>
+      <h2>The shop isn’t open yet</h2>
+      <p>Leave your email and we’ll tell you when you can order. Now and then, we’ll also tell you which new patrols have arrived.</p>
+    </div>
+    <form class="card" method="post" action="https://528028c1.sibforms.com/serve/MUIFAD7V3euNP5A8022hTFLYYj7PEyrB38pWNRkjskou9H75xyNn94KXrC8qPUr7fy0h4JnpEk9T8hBlwRrCeds7eou0pqzlh0BEdFXJvzWk5B1YmSObJSGFiprMzbRkbwO_FHG_B9UOr-b2lmPKXBVB97BZe3689p_InZlrz42QJBpqbvZNOuWpd8RSzJhtN-6Rdy_R7Hci_GkiGw==" data-wait="Sending…" data-failed="We couldn’t sign you up. Check your email address and your internet connection, then try again.">
+      <label>Email<input type="email" name="EMAIL" autocomplete="email" maxlength="254" required></label>
+      <label class="check"><input type="checkbox" required><span>I am 13 or older and want to receive these emails.</span></label>
+      <input class="trap" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <button class="button">Tell me when it opens</button>
+      <p class="error" role="alert"></p>
+      <p class="small">If you are under 13, ask an adult to sign up. You can unsubscribe in any email. <a href="../en/privacy/">How we handle your data</a></p>
+      <div class="done" tabindex="-1" hidden><h3>One more step</h3><p>We’ve sent you an email. Press the button in it to confirm. If you can’t see it, check your spam folder.</p></div>
+    </form>
+  </section>
 </main>
-<footer><span class="brand">Layer Patrol</span><p>This site does not store your details or use cookies.</p></footer>
+<footer><span class="brand">Layer Patrol</span><p>This site does not use cookies. We only keep your email if you ask us to tell you when we open.</p><a href="../en/privacy/">How we handle your data</a></footer>
 </body>
 </html>

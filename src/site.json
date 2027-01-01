@@ -1,13 +1,15 @@
 {
   "ordering": false,
   "orderEmail": null,
+  "newsletter": "https://528028c1.sibforms.com/serve/MUIFAD7V3euNP5A8022hTFLYYj7PEyrB38pWNRkjskou9H75xyNn94KXrC8qPUr7fy0h4JnpEk9T8hBlwRrCeds7eou0pqzlh0BEdFXJvzWk5B1YmSObJSGFiprMzbRkbwO_FHG_B9UOr-b2lmPKXBVB97BZe3689p_InZlrz42QJBpqbvZNOuWpd8RSzJhtN-6Rdy_R7Hci_GkiGw==",
   "rum": {
     "realm": "eu1",
     "token": "X3MeIbiZTbLx3ncBfdasLA"
   },
   "privacy": {
-    "name": null,
-    "email": null,
+    "name": "Devbusters, Lda",
+    "taxNumber": "513844511",
+    "email": "info@devbusters.com",
     "usageRetention": {
       "pt": null,
       "en": null

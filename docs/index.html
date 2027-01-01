@@ -7,8 +7,8 @@
 <meta name="description" content="Anilhas de lenço para exploradores, com o animal da tua patrulha.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?07dde8bb">
-
+<link rel="stylesheet" href="style.css?bdb2bc29">
+<script src="subscribe.js?c4304aa0" defer></script>
 </head>
 <body>
 <header class="hero">
@@ -17,6 +17,7 @@
   <h1>A tua patrulha no lenço</h1>
   <p class="intro">Anilhas de lenço para exploradores, com o animal da tua patrulha.</p>
   <a class="button" href="#patrols">Ver as patrulhas</a>
+  <a class="tell" href="#news">Avisem-me quando abrir</a>
   <img class="slide" src="assets/aguia.webp?551db429" alt="Anilha de lenço Águia, vista isométrica" draggable="false">
   <script>
     // A different woggle on each visit. Runs before the first one is drawn, so nothing flickers.
@@ -169,7 +170,23 @@
     </ul>
     <p>Há mais patrulhas a caminho.</p>
   </section>
+  <section class="news" id="news">
+    <div>
+      <h2>A loja ainda não abriu</h2>
+      <p>Deixa o teu email e avisamos-te quando for possível encomendar. De vez em quando, contamos também que patrulhas novas chegaram.</p>
+    </div>
+    <form class="card" method="post" action="https://528028c1.sibforms.com/serve/MUIFAD7V3euNP5A8022hTFLYYj7PEyrB38pWNRkjskou9H75xyNn94KXrC8qPUr7fy0h4JnpEk9T8hBlwRrCeds7eou0pqzlh0BEdFXJvzWk5B1YmSObJSGFiprMzbRkbwO_FHG_B9UOr-b2lmPKXBVB97BZe3689p_InZlrz42QJBpqbvZNOuWpd8RSzJhtN-6Rdy_R7Hci_GkiGw==" data-wait="A enviar…" data-failed="Não foi possível fazer a inscrição. Confirma o email e a ligação à internet e tenta outra vez.">
+      <label>Email<input type="email" name="EMAIL" autocomplete="email" maxlength="254" required></label>
+      <label class="check"><input type="checkbox" required><span>Tenho 13 anos ou mais e quero receber estes emails.</span></label>
+      <input class="trap" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <button class="button">Avisem-me</button>
+      <p class="error" role="alert"></p>
+      <p class="small">Se tens menos de 13 anos, pede a um adulto para se inscrever. Podes cancelar em qualquer email. <a href="privacidade/">Como tratamos os teus dados</a></p>
+      <div class="done" tabindex="-1" hidden><h3>Falta só um passo</h3><p>Enviámos-te um email. Carrega no botão que lá está para confirmares a inscrição. Se não o vires, procura na pasta de spam.</p></div>
+    </form>
+  </section>
 </main>
-<footer><span class="brand">Layer Patrol</span><p>Este site não guarda os teus dados nem usa cookies.</p></footer>
+<footer><span class="brand">Layer Patrol</span><p>Este site não usa cookies. Só guardamos o teu email se pedires que te avisemos.</p><a href="privacidade/">Como tratamos os teus dados</a></footer>
 </body>
 </html>
