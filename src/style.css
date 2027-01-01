@@ -25,7 +25,8 @@ a { color: inherit; }
 .scarf::after { background: var(--scarf); bottom: 1.4rem }
 .hero nav { justify-self: stretch; display: flex; justify-content: space-between; align-items: baseline; max-width: 72rem; width: 100%; margin: 0 auto; padding: 1.25rem 0 3rem; }
 .hero .intro { font-size: 1.3rem; margin: 1.1rem 0 1.5rem; max-width: 34ch; }
-.slide { width: min(25rem, 74vw); height: auto; margin-top: 1.5rem; filter: drop-shadow(0 1.2rem 1.1rem rgb(18 35 63 / .3)); user-select: none; }
+/* Fixed shape: the scarf must not change height when the picture arrives, or browsers can leave the old one drawn. */
+.slide { width: min(25rem, 74vw); height: auto; aspect-ratio: 811 / 900; margin-top: 1.5rem; filter: drop-shadow(0 1.2rem 1.1rem rgb(18 35 63 / .3)); user-select: none; }
 
 section { max-width: 72rem; margin: 0 auto; padding: 6rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
 .how { align-items: center; }
