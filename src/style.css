@@ -66,6 +66,7 @@ pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background:
 .news { padding-top: 0; align-items: center; scroll-margin-top: 2rem; }
 .news .card [hidden] { display: none; } .news .card > [hidden] { display: none; }
 .news p { margin-top: .75rem; } .news .small { font-size: 1rem; line-height: 1.45; margin: 0; } .news .error { margin: 0; }
+.names { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.1rem; } .names label { display: grid; gap: .3rem; font-weight: 600; }
 .news .check { grid-template-columns: auto 1fr; gap: .7rem; align-items: start; font-weight: 400; }
 .news .check input { width: 1.35rem; height: 1.35rem; margin: .15rem 0 0; accent-color: var(--ink); }
 .trap { display: none; }   /* spam trap: still sent, never shown */

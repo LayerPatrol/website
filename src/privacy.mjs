@@ -7,9 +7,9 @@ export default {
     sections: (f, on) => [
       ['Quem é responsável', [`A loja Layer Patrol é gerida por ${f('name')} (NIPC ${f('taxNumber')}). Para qualquer questão sobre os teus dados, escreve para ${f('email')}.`]],
       on.newsletter && ['Quando pedes que te avisemos', [
-        'Guardamos o teu endereço de email e a data em que te inscreveste, para te avisarmos quando a loja abrir e, de vez em quando, te contarmos novidades sobre as patrulhas. Só o fazemos porque nos deste autorização, e só depois de confirmares no email que te enviamos.',
+        'Guardamos o teu nome, apelido e endereço de email e a data em que te inscreveste, para te tratarmos pelo nome, te avisarmos quando a loja abrir e, de vez em quando, te contarmos novidades sobre as patrulhas. Só o fazemos porque nos deste autorização, e só depois de confirmares no email que te enviamos.',
         'Quem guarda a lista e envia os emails por nós é a Brevo, uma empresa francesa. A Brevo também nos pode dizer se um email foi aberto e em que ligações se carregou.',
-        `Guardamos o teu email até cancelares a inscrição. Podes fazê-lo quando quiseres, na ligação que está no fundo de cada email, ou escrevendo para ${f('email')}.`]],
+        `Guardamos estes dados até cancelares a inscrição. Podes fazê-lo quando quiseres, na ligação que está no fundo de cada email, ou escrevendo para ${f('email')}.`]],
       on.ordering && ['Quando fazes uma encomenda', [
         'O formulário não envia nada para o site. Prepara um email, que só segue se o enviares na tua aplicação de email.',
         'Se o enviares, recebemos o teu endereço de email, o nome, o código postal e a localidade, o que encomendaste e as notas que escreveres. Usamos esses dados para responder, combinar o pagamento e entregar a encomenda. São necessários para tratar do teu pedido.',
@@ -35,9 +35,9 @@ export default {
     sections: (f, on) => [
       ['Who is responsible', [`The Layer Patrol shop is run by ${f('name')} (Portuguese company number ${f('taxNumber')}). For any question about your data, write to ${f('email')}.`]],
       on.newsletter && ['When you ask to be told', [
-        'We keep your email address and the date you signed up, so that we can tell you when the shop opens and, now and then, share news about the patrols. We only do this because you gave us permission, and only after you confirm in the email we send you.',
+        'We keep your first and last name, your email address and the date you signed up, so that we can address you by name, tell you when the shop opens and, now and then, share news about the patrols. We only do this because you gave us permission, and only after you confirm in the email we send you.',
         'Brevo, a French company, keeps the list and sends the emails for us. Brevo can also tell us whether an email was opened and which links were pressed.',
-        `We keep your email until you unsubscribe. You can do that at any time with the link at the bottom of every email, or by writing to ${f('email')}.`]],
+        `We keep these details until you unsubscribe. You can do that at any time with the link at the bottom of every email, or by writing to ${f('email')}.`]],
       on.ordering && ['When you place an order', [
         'The form sends nothing to the site. It prepares an email, which only goes out if you send it from your email app.',
         'If you send it, we receive your email address, name, postcode and town, what you ordered and any notes you write. We use this to reply, arrange payment and deliver your order. We need it to handle your request.',

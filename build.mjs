@@ -118,6 +118,10 @@ ${newsletter ? `  <section class="news" id="news">
       <p>${esc(t.newsIntro)}</p>
     </div>
     <form class="card" method="post" action="${esc(newsletter)}" data-wait="${esc(t.newsWait)}" data-failed="${esc(t.newsFailed)}">
+      <div class="names">
+        <label>${esc(t.newsFirst)}<input type="text" name="FIRSTNAME" autocomplete="given-name" maxlength="200" pattern=".*\\S.*" required></label>
+        <label>${esc(t.newsLast)}<input type="text" name="LASTNAME" autocomplete="family-name" maxlength="200" pattern=".*\\S.*" required></label>
+      </div>
       <label>${esc(t.newsEmail)}<input type="email" name="EMAIL" autocomplete="email" maxlength="254" required></label>
       <label class="check"><input type="checkbox" required><span>${esc(t.newsAgree)}</span></label>
       <input class="trap" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
