@@ -104,6 +104,17 @@
       }
     },
     {
+      "id": "crocodilo",
+      "pt": {
+        "name": "Crocodilo",
+        "description": "Cabeça de crocodilo preta, de olho bege, sobre verde e bege."
+      },
+      "en": {
+        "name": "Crocodile",
+        "description": "A black crocodile’s head with a tan eye, on green and tan."
+      }
+    },
+    {
       "id": "foca",
       "pt": {
         "name": "Foca",
